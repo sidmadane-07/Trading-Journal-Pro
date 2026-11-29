@@ -1,0 +1,6 @@
+{
+  "name": "Aurum Ledger",
+  "description": "Daily trading journal for gold, silver, forex pairs, and crypto with automatic P/L, risk-reward calculations, post-trade outcome prompts, and monthly PDF journal exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

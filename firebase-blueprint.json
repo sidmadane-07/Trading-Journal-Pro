@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "TradeEntry": {
+      "title": "TradeEntry",
+      "description": "A daily trading journal record for gold, silver, forex pairs, or crypto coins with automatic P/L, risk-reward ratio, confirmed outcome, and duration.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching request.auth.uid."
+        },
+        "assetCategory": {
+          "type": "string",
+          "description": "Market category of the traded instrument.",
+          "enum": ["GOLD", "SILVER", "FOREX", "CRYPTO"]
+        },
+        "symbol": {
+          "type": "string",
+          "description": "Instrument ticker such as XAU/USD, XAG/USD, EUR/USD, or BTC/USD."
+        },
+        "direction": {
+          "type": "string",
+          "description": "Trade side.",
+          "enum": ["LONG", "SHORT"]
+        },
+        "entryPrice": {
+          "type": "number",
+          "description": "Entry execution price level."
+        },
+        "exitPrice": {
+          "type": "number",
+          "description": "Exit execution price level."
+        },
+        "stopLoss": {
+          "type": "number",
+          "description": "Stop-loss price level."
+        },
+        "lotSize": {
+          "type": "number",
+          "description": "Position size in lots (gold/silver/forex) or coins (crypto)."
+        },
+        "calculatedProfit": {
+          "type": "number",
+          "description": "Automatically calculated profit or loss in USD (no commissions or swap charges)."
+        },
+        "riskRewardRatio": {
+          "type": "number",
+          "description": "Automatically calculated risk-to-reward ratio magnitude."
+        },
+        "outcome": {
+          "type": "string",
+          "description": "Trader-confirmed outcome from post-trade prompt.",
+          "enum": ["PROFIT", "LOSS", "BREAKEVEN"]
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Total duration of the trade in minutes entered in the post-trade prompt."
+        },
+        "tradeDate": {
+          "type": "string",
+          "description": "Trade execution date formatted as YYYY-MM-DD."
+        },
+        "tradeMonth": {
+          "type": "string",
+          "description": "Trade execution month formatted as YYYY-MM for monthly PDF journal grouping."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional trade setup notes or post-trade reflection."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned last update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "assetCategory",
+        "symbol",
+        "direction",
+        "entryPrice",
+        "exitPrice",
+        "stopLoss",
+        "lotSize",
+        "calculatedProfit",
+        "riskRewardRatio",
+        "outcome",
+        "durationMinutes",
+        "tradeDate",
+        "tradeMonth",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/trades/{tradeId}": {
+      "schema": {
+        "$ref": "#/entities/TradeEntry"
+      },
+      "description": "User-isolated daily trading journal entries."
+    }
+  }
+}
